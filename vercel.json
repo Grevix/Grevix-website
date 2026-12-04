@@ -4,6 +4,7 @@
   "buildCommand": "echo 'Static build ready'",
   "installCommand": "npm install",
   "outputDirectory": ".",
+  "cleanUrls": true,
   "functions": {
     "api/index.js": {
       "includeFiles": "private_data/**"
