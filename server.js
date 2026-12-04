@@ -180,10 +180,10 @@ app.use((req, res, next) => {
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.grevix.online/ambassador</loc>
-    <lastmod>2026-09-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.grevix.online/aftercode</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.grevix.online/privacy</loc>
@@ -213,8 +213,7 @@ Allow: /projects
 Allow: /events
 Allow: /community
 Allow: /blog
-Allow: /ambassador
-Allow: /ambassador
+Allow: /aftercode
 Allow: /privacy
 Allow: /terms
 Allow: /styles.css
@@ -291,10 +290,10 @@ app.get('/sitemap.xml', (req, res) => {
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.grevix.online/ambassador</loc>
-    <lastmod>2026-09-15</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.grevix.online/aftercode</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.grevix.online/privacy</loc>
@@ -323,8 +322,7 @@ Allow: /projects
 Allow: /events
 Allow: /community
 Allow: /blog
-Allow: /ambassador
-Allow: /ambassador
+Allow: /aftercode
 Allow: /privacy
 Allow: /terms
 Allow: /styles.css
@@ -384,9 +382,6 @@ app.get('/blog', (req, res) => {
   res.sendFile(path.join(__dirname, 'blog.html'));
 });
 
-app.get('/ambassador', (req, res) => {
-  res.sendFile(path.join(__dirname, 'ambassador.html'));
-});
 
 app.get('/aftercode', (req, res) => {
   res.sendFile(path.join(__dirname, 'aftercode.html'));
@@ -526,7 +521,7 @@ app.post('/api/aftercode/auth/login', async (req, res) => {
       success: true,
       session,
       message: session.eligible
-        ? `Signed in as ${session.user.name} (Verified with Unstop — ID: ${session.user.registrationId}).`
+        ? `Signed in as ${session.user.name} (Verified with Unstop, ID: ${session.user.registrationId}).`
         : `Signed in as ${session.user.email}, but this account is not eligible to vote: ${session.eligibilityReason}`
     });
   } catch (err) {
@@ -1069,7 +1064,7 @@ app.post('/api/ambassador/generate-code', async (req, res) => {
 
     const message = result.alreadyRegistered
       ? `Welcome back! Your ambassador code is ${result.code}. Share Grevix with your peers, friends and network.`
-      : `🎉 Your unique ambassador code is ${result.code}. Share Grevix with your peers, friends and network.`;
+      : `Your unique ambassador code is ${result.code}. Share Grevix with your peers, friends and network.`;
 
     return res.status(200).json({
       success: true,

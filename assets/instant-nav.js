@@ -12,7 +12,6 @@
     '/events',
     '/community',
     '/blog',
-    '/ambassador',
     '/aftercode',
     '/index.html',
     '/about.html',
@@ -20,7 +19,6 @@
     '/events.html',
     '/community.html',
     '/blog.html',
-    '/ambassador.html',
     '/aftercode.html'
   ];
 
@@ -91,11 +89,11 @@
   // Preload top nav links immediately when idle
   if ('requestIdleCallback' in window) {
     window.requestIdleCallback(() => {
-      internalPages.slice(0, 8).forEach(prefetchUrl);
+      internalPages.slice(0, 7).forEach(prefetchUrl);
     });
   } else {
     setTimeout(() => {
-      internalPages.slice(0, 8).forEach(prefetchUrl);
+      internalPages.slice(0, 7).forEach(prefetchUrl);
     }, 1200);
   }
 
