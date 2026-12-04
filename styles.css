@@ -61,6 +61,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 24px 40px;
+  width: 100%;
   max-width: 1600px;
   margin: 0 auto;
 }
@@ -86,6 +87,7 @@ body {
 .logo-mark {
   width: 28px;
   height: 28px;
+  flex-shrink: 0;
   background-color: transparent;
   border: 2px solid var(--text-dark);
   border-radius: 50%;
@@ -113,6 +115,7 @@ body {
   font-size: 1.2rem;
   letter-spacing: 0.05em;
   line-height: 1;
+  white-space: nowrap;
 }
 .tagline {
   font-family: var(--font-mono);
@@ -120,6 +123,7 @@ body {
   color: var(--text-muted-dark);
   letter-spacing: 0.1em;
   margin-top: 2px;
+  white-space: nowrap;
 }
 
 .nav-center {
@@ -909,6 +913,7 @@ body {
   color: var(--text-dark);
 }
 .about-main-container {
+  width: 100%;
   max-width: 1600px;
   margin: 0 auto;
   padding: 40px 40px 100px;
