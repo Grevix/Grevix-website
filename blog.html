@@ -123,7 +123,7 @@
           <span class="breadcrumb-line"></span>
           <span class="breadcrumb-dot"></span>
         </div>
-        <h1 class="hero-headline">IDEAS THAT BUILD<br><span class="text-accent">TOMORROW</span></h1>
+        <h1 class="hero-headline"><span class="gx-line-wrap"><span class="gx-line" style="--gx-delay: 0.04s">IDEAS THAT BUILD</span></span><span class="gx-line-wrap"><span class="gx-line text-accent" style="--gx-delay: 0.12s">TOMORROW</span></span></h1>
         <p class="hero-subhead">Engineering notes, build logs and research breakdowns for student developers</p>
       </div>
 
@@ -449,6 +449,7 @@
           </div>
         </article>
       `).join('');
+      if (window.__gxObserveReveals) window.__gxObserveReveals(gridEl);
     }
 
     // Category Filter Events

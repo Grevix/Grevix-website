@@ -3019,12 +3019,45 @@ body {
 
 
 /* ==========================================================================
-   Restrained GPU Motion & Editorial Reveals
+   Editorial GPU Motion & Architectural Telemetry Reveals
    ========================================================================== */
+.gx-top-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.15) 0%, #3B82F6 65%, #93C5FD 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.gx-top-loader.is-running {
+  animation: gxTopProgress 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gxTopProgress {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
 @keyframes gxFadeUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 18px, 0);
   }
   to {
     opacity: 1;
@@ -3032,52 +3065,146 @@ body {
   }
 }
 
-@keyframes gxReticleBreathe {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.78;
+@keyframes gxMaskSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    clip-path: inset(0 0 100% 0);
   }
-  50% {
-    transform: scale(1.06);
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@keyframes gxLineDraw {
+  from {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleX(1);
     opacity: 1;
   }
 }
 
-/* Crisp above-the-fold entrance (no flicker, GPU transform + opacity only) */
-.breadcrumb,
-.home-breadcrumb {
-  animation: gxFadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+@keyframes gxBlackholeSettle {
+  from {
+    opacity: 0.65;
+    transform: translateZ(0) scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(0) scale(1);
+  }
 }
 
-.home-headline,
-.hero-headline,
-.about-hero-left h1,
+@keyframes gxReticleBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes gxSlowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gxBeaconPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.45;
+  }
+}
+
+/* Line-by-line hero reveal helpers */
+.gx-line-wrap {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+  margin-bottom: -0.04em;
+}
+
+.gx-line {
+  display: inline-block;
+  animation: gxMaskSlideUp 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--gx-delay, 0.05s) both;
+}
+
+/* Fallback masked reveal on pages/headlines without split lines */
+.home-headline:not(:has(.gx-line)),
+.hero-headline:not(:has(.gx-line)),
+.about-hero-left h1:not(:has(.gx-line)),
 .legal-title {
-  animation: gxFadeUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+  animation: gxMaskSlideUp 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+.breadcrumb,
+.home-breadcrumb {
+  animation: gxFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.breadcrumb-line,
+.horizontal-divider {
+  transform-origin: left center;
+  animation: gxLineDraw 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.breadcrumb-dot,
+.info-dot {
+  animation: gxBeaconPulse 2.8s ease-in-out infinite;
 }
 
 .home-subhead,
 .hero-subhead,
 .about-hero-left .manifesto,
-.about-hero-right {
-  animation: gxFadeUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+.about-hero-right,
+.legal-meta {
+  animation: gxFadeUp 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
 }
 
 .home-cta-row,
 .hero-info-card,
-.home-telemetry-footer {
-  animation: gxFadeUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+.home-telemetry-footer,
+.home-connect-row {
+  animation: gxFadeUp 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+
+.home-side-guide .side-guide-words span:nth-child(1) { animation: gxFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+.home-side-guide .side-guide-words span:nth-child(2) { animation: gxFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
+.home-side-guide .side-guide-words span:nth-child(3) { animation: gxFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both; }
+.home-side-guide .side-guide-words span:nth-child(4) { animation: gxFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both; }
+
+.home-blackhole-img {
+  animation: gxBlackholeSettle 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .home-reticle-ring {
-  animation: gxReticleBreathe 6s ease-in-out infinite;
+  animation: gxReticleBreathe 5.5s ease-in-out infinite;
+}
+
+.home-reticle-star svg {
+  animation: gxSlowOrbit 28s linear infinite;
 }
 
 /* Scroll reveal for lower cards */
 .gx-reveal {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -3087,19 +3214,34 @@ body {
   will-change: auto;
 }
 
-/* Subtle interactive elevation on cards */
+/* Crisp micro-elevation on interactive surfaces */
 .why-card,
 .flagship-card,
 .member-card,
-.list-row {
+.list-row,
+.guideline-card {
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
 }
 
 .why-card:hover,
 .flagship-card:hover,
 .member-card:hover,
-.list-row:hover {
+.list-row:hover,
+.guideline-card:hover {
   transform: translate3d(0, -2px, 0);
+}
+
+.action-btn,
+.cta-btn,
+.row-link,
+.home-cta-primary {
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.action-btn:hover,
+.cta-btn:hover,
+.home-cta-primary:hover {
+  transform: translate3d(0, -1px, 0);
 }
 
 /* Accessibility & Core Web Vitals: Reduced Motion */
