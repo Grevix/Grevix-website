@@ -94,7 +94,7 @@
 
     <!-- Single Black Hole Visual Layer (Constrained to right space) -->
     <div class="home-blackhole-visual">
-      <img src="assets/blackhole.png" alt="Black Hole" class="home-blackhole-img">
+      <img src="assets/blackhole.png" alt="Black Hole" class="home-blackhole-img" fetchpriority="high" decoding="async">
     </div>
 
     <!-- Celestial Star on Split -->
@@ -133,7 +133,6 @@
           <a href="events.html">EVENTS</a>
           <a href="community.html">COMMUNITY</a>
           <a href="blog.html">BLOG</a>
-          <a href="aftercode.html">AFTERCODE</a>
         </div>
       </nav>
       <div class="nav-right">
@@ -180,7 +179,7 @@
           </h1>
 
           <p class="home-subhead">
-            Grevix is a student-led community bringing builders, designers and curious minds together to ship real projects and solve problems worth caring about
+            A student-led community building real software, AI tools and open-source projects together
           </p>
 
           <!-- CTA Action Buttons -->
@@ -291,7 +290,6 @@
       <a href="events.html">EVENTS <span>&#8594;</span></a>
       <a href="community.html">COMMUNITY <span>&#8594;</span></a>
       <a href="blog.html">BLOG <span>&#8594;</span></a>
-      <a href="aftercode.html">AFTERCODE <span>&#8594;</span></a>
       <a href="https://discord.gg/HMFaCYeYa" target="_blank" rel="noopener noreferrer" class="mobile-drawer-join">JOIN GREVIX &#8599;</a>
     </nav>
   </div>
@@ -312,59 +310,22 @@
 
     (function initUserCoordinates() {
       const coordsEl = document.getElementById('user-coords');
-      if (!coordsEl) return;
-
-      function formatCoordinates(lat, lng) {
-        const latDir = lat >= 0 ? 'N' : 'S';
-        const lngDir = lng >= 0 ? 'E' : 'W';
-        const formattedLat = Math.abs(lat).toFixed(4);
-        const formattedLng = Math.abs(lng).toFixed(4);
-        return `${formattedLat}&deg; ${latDir} &nbsp; ${formattedLng}&deg; ${lngDir}`;
-      }
-
-      function tryIPGeolocationFallback() {
-        fetch('https://get.geojs.io/v1/ip/geo.json')
-          .then(response => response.json())
-          .then(data => {
-            if (data && data.latitude && data.longitude) {
-              const lat = parseFloat(data.latitude);
-              const lng = parseFloat(data.longitude);
-              if (!isNaN(lat) && !isNaN(lng)) {
-                coordsEl.innerHTML = formatCoordinates(lat, lng);
-              }
+      if (!coordsEl || typeof fetch !== 'function') return;
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 1500) : null;
+      fetch('https://get.geojs.io/v1/ip/geo.json', ctrl ? { signal: ctrl.signal } : {})
+        .then(r => r.json())
+        .then(d => {
+          if (d && d.latitude && d.longitude) {
+            const lat = parseFloat(d.latitude);
+            const lng = parseFloat(d.longitude);
+            if (!isNaN(lat) && !isNaN(lng)) {
+              coordsEl.innerHTML = Math.abs(lat).toFixed(4) + '&deg; ' + (lat >= 0 ? 'N' : 'S') + ' &nbsp; ' + Math.abs(lng).toFixed(4) + '&deg; ' + (lng >= 0 ? 'E' : 'W');
             }
-          })
-          .catch(() => {
-            fetch('https://ipapi.co/json/')
-              .then(res => res.json())
-              .then(data => {
-                if (data && data.latitude && data.longitude) {
-                  coordsEl.innerHTML = formatCoordinates(data.latitude, data.longitude);
-                }
-              })
-              .catch(() => {});
-          });
-      }
-
-      if ('geolocation' in navigator) {
-        try {
-          navigator.geolocation.getCurrentPosition(
-            (position) => {
-              const lat = position.coords.latitude;
-              const lng = position.coords.longitude;
-              coordsEl.innerHTML = formatCoordinates(lat, lng);
-            },
-            () => {
-              tryIPGeolocationFallback();
-            },
-            { timeout: 5000, enableHighAccuracy: false }
-          );
-        } catch (e) {
-          tryIPGeolocationFallback();
-        }
-      } else {
-        tryIPGeolocationFallback();
-      }
+          }
+        })
+        .catch(() => {})
+        .finally(() => { if (timer) clearTimeout(timer); });
     })();
   </script>
 </body>

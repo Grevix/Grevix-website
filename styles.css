@@ -735,7 +735,7 @@ body {
   border: 1px solid var(--border-dark);
   padding: 6px; display: inline-flex; align-items: center; justify-content: center;
   border-radius: 2px;
-  transition: all 0.2s;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 .member-links a:hover {
   color: var(--accent-blue);
@@ -824,7 +824,7 @@ body {
   color: var(--text-muted-light);
   border: 1px solid var(--border-dark);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -852,7 +852,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: all 0.2s;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 .sub-link-btn:hover {
   color: var(--text-light);
@@ -1309,7 +1309,7 @@ body {
   object-fit: contain;
   object-position: center;
   user-select: none;
-  filter: contrast(1.05) brightness(1.02);
+  transform: translateZ(0);
 }
 
 /* Celestial Star & Reticle */
@@ -1475,7 +1475,7 @@ body {
   display: flex;
   align-items: center;
   gap: 4px;
-  transition: all 0.2s ease;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
   letter-spacing: 0.05em;
   white-space: nowrap;
 }
@@ -1682,7 +1682,7 @@ body {
   align-items: center;
   gap: 8px;
   border: 1px solid #CBD5E1;
-  transition: all 0.2s;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
   letter-spacing: 0.05em;
 }
 
@@ -2008,7 +2008,7 @@ body {
   color: #475569;
   border-radius: 2px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 
 .cat-btn:hover,
@@ -2269,19 +2269,20 @@ body {
   right: 0;
   bottom: 0;
   background: rgba(5, 7, 15, 0.85);
-  backdrop-filter: blur(8px);
   z-index: 1000;
   display: flex;
   justify-content: center;
   align-items: center;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
   padding: 40px 20px;
 }
 
 .article-modal-overlay.active {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -3014,6 +3015,91 @@ body {
     padding: 6px 12px !important;
     font-size: 0.68rem !important;
   }
+}
+
+
+/* ==========================================================================
+   Restrained GPU Motion & Editorial Reveals
+   ========================================================================== */
+@keyframes gxFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gxReticleBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* Crisp above-the-fold entrance (no flicker, GPU transform + opacity only) */
+.breadcrumb,
+.home-breadcrumb {
+  animation: gxFadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.home-headline,
+.hero-headline,
+.about-hero-left h1,
+.legal-title {
+  animation: gxFadeUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both;
+}
+
+.home-subhead,
+.hero-subhead,
+.about-hero-left .manifesto,
+.about-hero-right {
+  animation: gxFadeUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.home-cta-row,
+.hero-info-card,
+.home-telemetry-footer {
+  animation: gxFadeUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.home-reticle-ring {
+  animation: gxReticleBreathe 6s ease-in-out infinite;
+}
+
+/* Scroll reveal for lower cards */
+.gx-reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.gx-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Subtle interactive elevation on cards */
+.why-card,
+.flagship-card,
+.member-card,
+.list-row {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
+}
+
+.why-card:hover,
+.flagship-card:hover,
+.member-card:hover,
+.list-row:hover {
+  transform: translate3d(0, -2px, 0);
 }
 
 /* Accessibility & Core Web Vitals: Reduced Motion */
